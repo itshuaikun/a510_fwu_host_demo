@@ -235,6 +235,18 @@ def main():
     rc, out = run(tool, img_path)
     expect("released image", 1, rc, out, "Failed to initialize I2C driver")
 
+    print("== accepting supported board headers ==")
+    boards = {1: b"D1_EVB", 2: b"D1_C2", 3: b"D2_EVB", 4: b"D2_OAM", 5: b"D1_C2VC"}
+    for board_id, name in boards.items():
+        blob = bytearray(img)
+        struct.pack_into("<I8s", blob, 24, board_id, name)
+        path = tmpfile(blob)
+        try:
+            rc, out = run(tool, path)
+            expect(name.decode(), 1, rc, out, "Failed to initialize I2C driver")
+        finally:
+            os.unlink(path)
+
     print("== slot B relocation ==")
     moved = subprocess.run([relocate, img_path], capture_output=True, check=True).stdout
     refs = []

@@ -24,6 +24,7 @@ typedef enum {
     IMAGE_BOARD_D1_C2 = 2,
     IMAGE_BOARD_D2_EVB = 3,
     IMAGE_BOARD_D2_OAM = 4,
+    IMAGE_BOARD_D1_C2VC = 5,
 } image_board_t;
 
 /* A/B flash slots. Every image is linked for slot A; the FWU host relocates it

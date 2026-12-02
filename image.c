@@ -28,6 +28,8 @@ const char *image_board_name(uint32_t board_id)
         return "D2_EVB";
     case IMAGE_BOARD_D2_OAM:
         return "D2_OAM";
+    case IMAGE_BOARD_D1_C2VC:
+        return "D1_C2VC";
     default:
         return NULL;
     }
@@ -145,8 +147,7 @@ static bool check_format(const uint8_t *buf, uint64_t size, image_info_t *tmp,
     canonical = image_board_name(tmp->board_id);
     if (canonical == NULL) {
         return fail(err, err_len,
-                    "board_id %" PRIu32 " is not a known board (1=D1_EVB, 2=D1_C2, 3=D2_EVB, "
-                    "4=D2_OAM)", tmp->board_id);
+                    "board_id %" PRIu32 " is not a known board", tmp->board_id);
     }
     if (strcmp(tmp->board_name, canonical) != 0) {
         return fail(err, err_len, "board_name '%s' does not describe board_id %" PRIu32 " (%s)",
